@@ -25,7 +25,12 @@ export async function POST(req: NextRequest) {
     }
 
     const response = await generateText({
-      model: openai("gpt-4.1-nano"),
+      model: openai("gpt-6-luna"),
+      providerOptions: {
+        openai: {
+          reasoningEffort: "none",
+        },
+      },
       prompt,
     });
 

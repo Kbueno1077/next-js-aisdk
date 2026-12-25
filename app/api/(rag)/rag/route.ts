@@ -67,7 +67,12 @@ export async function POST(req: NextRequest) {
     const { messages }: { messages: ChatMessages[] } = await req.json();
 
     const response = await streamText({
-      model: openai("gpt-4.1-mini"),
+      model: openai("gpt-6-luna"),
+      providerOptions: {
+        openai: {
+          reasoningEffort: "none",
+        },
+      },
       messages: convertToModelMessages(messages),
       tools,
       system: `You are a helpful assistant with access to a knowledge base. 

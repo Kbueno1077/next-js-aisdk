@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
     const { prompt } = await req.json();
 
     const response = await generateText({
-      model: openai("gpt-5-nano"),
+      model: openai("gpt-6-luna"),
       prompt,
     });
 

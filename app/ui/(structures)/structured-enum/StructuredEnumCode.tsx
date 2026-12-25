@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     const { text } = await req.json();
 
     const result = await generateObject({
-      model: openai("gpt-5-mini"),
+      model: openai("gpt-6-luna"),
       output: "enum",
       enum: ["positive", "negative", "neutral"],
       prompt: \`Classify the sentiment of the following text: \${text}\`,
@@ -139,7 +139,7 @@ export function StructuredEnumCode() {
             </li>
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>GPT-4o-mini model optimized for enum classification</span>
+              <span>GPT-6 Luna model for enum classification</span>
             </li>
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>

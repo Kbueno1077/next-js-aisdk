@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
     const mcpTools = await (await mcpClient).tools();
 
     const result = streamText({
-      model: openai("gpt-4o-mini"),
+      model: openai("gpt-6-luna"),
       messages: convertToModelMessages(messages),
       tools: { ...mcpTools, ...tools }, // Combine MCP and custom tools
       stopWhen: stepCountIs(2),

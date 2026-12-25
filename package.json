@@ -9,9 +9,10 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@ai-sdk/google": "^2.0.8",
-    "@ai-sdk/openai": "^2.0.15",
-    "@ai-sdk/react": "^2.0.15",
+    "@ai-sdk/google": "^2.0.116",
+    "@ai-sdk/mcp": "^0.0.50",
+    "@ai-sdk/openai": "^2.0.146",
+    "@ai-sdk/react": "^2.0.306",
     "@arcjet/inspect": "^1.0.0-beta.10",
     "@arcjet/next": "^1.0.0-beta.10",
     "@clerk/nextjs": "^6.33.3",
@@ -50,7 +51,7 @@
     "@tabler/icons-react": "^3.34.1",
     "@types/pdf-parse": "^1.1.5",
     "@xyflow/react": "^12.8.6",
-    "ai": "^5.0.15",
+    "ai": "^5.0.303",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

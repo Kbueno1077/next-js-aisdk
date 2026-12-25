@@ -25,7 +25,12 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await generateObject({
-      model: openai("gpt-4o-mini"), // gpt-4o-mini supports enum better than gpt-4.1-mini
+      model: openai("gpt-6-luna"),
+      providerOptions: {
+        openai: {
+          reasoningEffort: "none",
+        },
+      },
       output: "enum",
       enum: ["positive", "negative", "neutral"],
       prompt: `Classify the sentiment of the following text: ${text}`,

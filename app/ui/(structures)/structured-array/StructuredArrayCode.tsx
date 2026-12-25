@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
     const { type } = await req.json();
 
     const result = streamObject({
-      model: openai("gpt-5-nano"),
+      model: openai("gpt-6-luna"),
       output: "array",
       schema: pokemonSchema,
       prompt: \`Generate a list of 5 \${type} type pokemon\`,
