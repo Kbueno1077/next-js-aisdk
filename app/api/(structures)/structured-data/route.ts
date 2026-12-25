@@ -26,8 +26,12 @@ export async function POST(req: NextRequest) {
     }
 
     const result = streamObject({
-      model: openai("gpt-4.1-nano"),
-
+      model: openai("gpt-6-luna"),
+      providerOptions: {
+        openai: {
+          reasoningEffort: "none",
+        },
+      },
       schema: recipeSchema,
       prompt: `Generate a recipe for ${dish}`,
     });

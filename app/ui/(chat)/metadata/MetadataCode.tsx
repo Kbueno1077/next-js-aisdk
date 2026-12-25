@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
     const { messages }: { messages: UIMessageMetadata[] } = await req.json();
 
     const result = streamText({
-      model: openai("gpt-4.1-nano"),
+      model: openai("gpt-6-luna"),
       messages: convertToModelMessages(messages),
     });
 

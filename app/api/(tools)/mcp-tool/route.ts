@@ -1,4 +1,5 @@
 import { aj } from "@/arcject/config";
+import { experimental_createMCPClient as createMCPClient } from "@ai-sdk/mcp";
 import { openai } from "@ai-sdk/openai";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import {
@@ -6,7 +7,6 @@ import {
   UIDataTypes,
   UIMessage,
   convertToModelMessages,
-  experimental_createMCPClient as createMCPClient,
   stepCountIs,
   streamText,
   tool,
@@ -145,7 +145,12 @@ export async function POST(req: NextRequest) {
     const mcpTools = await (await mcpClient).tools();
 
     const result = streamText({
-      model: openai("gpt-4.1-nano"),
+      model: openai("gpt-6-luna"),
+      providerOptions: {
+        openai: {
+          reasoningEffort: "none",
+        },
+      },
       messages: convertToModelMessages(messages),
       tools: { ...mcpTools, ...tools },
       stopWhen: stepCountIs(2),

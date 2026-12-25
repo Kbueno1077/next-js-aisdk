@@ -22,10 +22,15 @@ import { customProvider, defaultSettingsMiddleware, wrapLanguageModel, createPro
 
 const customOpenai = customProvider({
   languageModels: {
-    fast: originalOpenAI("gpt-5-nano"),
-    smart: originalOpenAI("gpt-5-mini"),
+    fast: wrapLanguageModel({
+      model: originalOpenAI("gpt-6-luna"),
+      middleware: defaultSettingsMiddleware({
+        settings: { providerOptions: { openai: { reasoningEffort: "none" } } },
+      }),
+    }),
+    smart: originalOpenAI("gpt-6.1-terra"),
     reasoning: wrapLanguageModel({
-      model: originalOpenAI("gpt-5-nano"),
+      model: originalOpenAI("gpt-6-luna"),
       middleware: defaultSettingsMiddleware({
         settings: { providerOptions: { openai: { reasoningEffort: "low", reasoningSummary: "auto" } } },
       }),

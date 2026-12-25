@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
     const { dish } = await req.json();
 
     const result = streamObject({
-      model: openai("gpt-5-nano"),
+      model: openai("gpt-6-luna"),
       schema: recipeSchema,
       prompt: \`Generate a recipe for \${dish}\`,
     });

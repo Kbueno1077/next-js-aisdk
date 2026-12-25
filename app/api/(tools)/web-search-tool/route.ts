@@ -44,7 +44,12 @@ export async function POST(req: NextRequest) {
     }
 
     const result = streamText({
-      model: openai.responses("gpt-4.1-mini"),
+      model: openai.responses("gpt-6-luna"),
+      providerOptions: {
+        openai: {
+          reasoningEffort: "none",
+        },
+      },
       // model: anthropic("claude-sonnet-20250305"),
       messages: convertToModelMessages(messages),
       tools,
