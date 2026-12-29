@@ -1,7 +1,7 @@
+import { aiErrorResponse } from "@/lib/ai-errors";
+import { generateDemoImage } from "@/lib/ai-images";
 import { aj } from "@/arcject/config";
 import { NextRequest, NextResponse } from "next/server";
-import { openai } from "@ai-sdk/openai";
-import { experimental_generateImage as generateImage } from "ai";
 
 export async function POST(req: NextRequest) {
   try {
@@ -24,23 +24,10 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const { image } = await generateImage({
-      model: openai.imageModel("dall-e-3"),
-      prompt,
-      size: "1024x1024",
-      providerOptions: {
-        openai: {
-          style: "vivid",
-          quality: "hd",
-        },
-      },
-    });
+    const imageBase64 = await generateDemoImage(prompt);
 
-    return NextResponse.json(image.base64);
+    return NextResponse.json(imageBase64);
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to generate image", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to generate image");
   }
 }

@@ -1,3 +1,4 @@
+import { aiErrorResponse, structuredStreamResponse } from "@/lib/ai-errors";
 import { aj } from "@/arcject/config";
 import { NextRequest, NextResponse } from "next/server";
 import { recipeSchema } from "./schema";
@@ -34,21 +35,18 @@ export async function POST(req: NextRequest) {
       },
       schema: recipeSchema,
       prompt: `Generate a recipe for ${dish}`,
+      onFinish: ({ usage, error }) => {
+        if (error) return;
+        console.log({
+          inputTokens: usage.inputTokens,
+          outputTokens: usage.outputTokens,
+          totalTokens: usage.totalTokens,
+        });
+      },
     });
 
-    result.usage.then((usage) => {
-      console.log({
-        inputTokens: usage.inputTokens,
-        outputTokens: usage.outputTokens,
-        totalTokens: usage.totalTokens,
-      });
-    });
-
-    return result.toTextStreamResponse();
+    return await structuredStreamResponse(result.fullStream);
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to generate structured data response", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to generate structured data response");
   }
 }

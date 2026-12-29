@@ -54,7 +54,8 @@ function GenerateImagePage() {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to generate image");
+        const failure = await response.json().catch(() => null);
+        throw new Error(failure?.message || failure?.error || "Failed to generate image");
       }
 
       const imageBase64 = await response.json();

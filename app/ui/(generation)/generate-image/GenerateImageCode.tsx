@@ -71,13 +71,13 @@ export async function POST(req: NextRequest) {
     const { prompt } = await req.json();
 
     const { image } = await generateImage({
-      model: openai.imageModel("dall-e-3"),
+      model: openai.imageModel("gpt-image-2.6-flare"),
       prompt,
       size: "1024x1024",
       providerOptions: {
         openai: {
-          style: "vivid",
-          quality: "hd",
+          quality: "low",
+          outputFormat: "png",
         },
       },
     });
@@ -100,7 +100,7 @@ export function GenerateImageCode() {
         </h2>
         <p className="text-gray-600">
           Here&apos;s how the AI Image Generation feature is built using AI SDK
-          and DALL-E 3
+          and GPT-Image-2.6 Flare
         </p>
       </div>
 
@@ -146,7 +146,7 @@ export function GenerateImageCode() {
           <ul className="space-y-2 text-violet-700">
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 bg-violet-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>DALL-E 3 integration with HD quality and vivid style</span>
+              <span>1024 × 1024 PNG output</span>
             </li>
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 bg-violet-500 rounded-full mt-2 flex-shrink-0"></div>

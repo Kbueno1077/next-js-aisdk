@@ -160,13 +160,13 @@ const tools = {
     }),
     execute: async ({ prompt }) => {
       const { image } = await generateImage({
-        model: openai.imageModel("dall-e-3"),
+        model: openai.imageModel("gpt-image-2.6-flare"),
         prompt,
         size: "1024x1024",
         providerOptions: {
           openai: {
-            style: "vivid",
-            quality: "hd",
+            quality: "low",
+            outputFormat: "png",
           },
         },
       });
@@ -267,10 +267,7 @@ export function GenImageToolCode() {
           <ul className="space-y-2 text-rose-700">
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 bg-rose-500 rounded-full mt-2 flex-shrink-0"></div>
-              <span>
-                AI-powered image generation using DALL-E 3 with high-quality
-                settings
-              </span>
+              <span>Image generation with GPT-Image-2.6 Flare</span>
             </li>
             <li className="flex items-start gap-2">
               <div className="w-1.5 h-1.5 bg-rose-500 rounded-full mt-2 flex-shrink-0"></div>

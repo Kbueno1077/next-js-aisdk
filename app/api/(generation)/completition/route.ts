@@ -1,3 +1,4 @@
+import { aiErrorResponse } from "@/lib/ai-errors";
 import { aj } from "@/arcject/config";
 import { openai } from "@ai-sdk/openai";
 import { generateText } from "ai";
@@ -44,9 +45,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to generate completition", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to generate completition");
   }
 }

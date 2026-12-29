@@ -45,7 +45,7 @@ function Completition() {
       const data = await apiResponse.json();
 
       if (data.error) {
-        throw new Error(data.error || "Something went wrong");
+        throw new Error(data.message || data.error || "Something went wrong");
       }
 
       setResponse(data.steps[0].content[0].text);

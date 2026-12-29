@@ -66,7 +66,8 @@ function GenerateSpeech() {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to generate speech");
+        const failure = await response.json().catch(() => null);
+        throw new Error(failure?.message || failure?.error || "Failed to generate speech");
       }
 
       const audioBlob = await response.blob();

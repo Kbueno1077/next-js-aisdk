@@ -1,3 +1,4 @@
+import { aiErrorResponse, getAIErrorMessage } from "@/lib/ai-errors";
 import {
   streamText,
   UIMessage,
@@ -82,14 +83,8 @@ export async function POST(req: NextRequest) {
       stopWhen: stepCountIs(2),
     });
 
-    return response.toUIMessageStreamResponse();
+    return response.toUIMessageStreamResponse({ onError: getAIErrorMessage });
   } catch (error) {
-    return new Response(
-      JSON.stringify({
-        error: "Internal Server Error",
-        details: (error as Error).message,
-      }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    return aiErrorResponse(error, "Failed to generate chat response");
   }
 }

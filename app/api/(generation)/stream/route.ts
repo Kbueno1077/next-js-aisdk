@@ -1,3 +1,4 @@
+import { aiErrorResponse, getAIErrorMessage } from "@/lib/ai-errors";
 import { aj } from "@/arcject/config";
 import { streamText } from "ai";
 import { openai } from "@ai-sdk/openai";
@@ -43,11 +44,8 @@ export async function POST(req: NextRequest) {
       });
     });
 
-    return stream.toUIMessageStreamResponse();
+    return stream.toUIMessageStreamResponse({ onError: getAIErrorMessage });
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to generate stream", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to generate stream");
   }
 }

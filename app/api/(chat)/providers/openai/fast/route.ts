@@ -1,3 +1,4 @@
+import { aiErrorResponse, getAIErrorMessage } from "@/lib/ai-errors";
 import { aj } from "@/arcject/config";
 import { registry } from "../../models";
 import { convertToModelMessages, streamText, UIDataTypes, UIMessage } from "ai";
@@ -31,14 +32,8 @@ export async function POST(req: NextRequest) {
       messages: convertToModelMessages(messages),
     });
 
-    return result.toUIMessageStreamResponse();
+    return result.toUIMessageStreamResponse({ onError: getAIErrorMessage });
   } catch (error) {
-    return NextResponse.json(
-      {
-        error: error,
-        message: error instanceof Error ? error.message : "Unknown error",
-      },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to generate chat response");
   }
 }

@@ -48,6 +48,10 @@ function StructuredEnum() {
 
       const data = await response.json();
 
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Failed to classify sentiment");
+      }
+
       setSentiment(data);
     } catch (error) {
       const errorMessage =
