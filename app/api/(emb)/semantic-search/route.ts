@@ -1,6 +1,7 @@
+import { aiErrorResponse } from "@/lib/ai-errors";
 import { embed, embedMany, cosineSimilarity } from "ai";
 import { openai } from "@ai-sdk/openai";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
@@ -42,10 +43,7 @@ export async function POST(req: NextRequest) {
       results: topResults,
     });
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to perform semantic search", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to perform semantic search");
   }
 }
 

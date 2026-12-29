@@ -1,3 +1,4 @@
+import { aiErrorResponse } from "@/lib/ai-errors";
 import { aj } from "@/arcject/config";
 import { NextRequest, NextResponse } from "next/server";
 import { generateObject } from "ai";
@@ -46,9 +47,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(result.object);
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to generate structured data response", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to generate structured data response");
   }
 }

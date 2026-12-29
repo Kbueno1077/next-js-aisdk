@@ -1,3 +1,4 @@
+import { aiErrorResponse } from "@/lib/ai-errors";
 import { aj } from "@/arcject/config";
 import { openai } from "@ai-sdk/openai";
 import { experimental_generateSpeech as generateSpeech } from "ai";
@@ -37,7 +38,6 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("Error generating speech:", error);
-    return new NextResponse("Internal Server Error", { status: 500 });
+    return aiErrorResponse(error, "Failed to generate speech");
   }
 }

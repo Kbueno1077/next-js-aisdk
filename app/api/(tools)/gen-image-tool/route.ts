@@ -1,8 +1,9 @@
+import { aiErrorResponse, getAIErrorMessage } from "@/lib/ai-errors";
+import { generateDemoImage } from "@/lib/ai-images";
 import { aj } from "@/arcject/config";
 import { openai } from "@ai-sdk/openai";
 import {
   convertToModelMessages,
-  experimental_generateImage as generateImage,
   stepCountIs,
   streamText,
   tool,
@@ -16,27 +17,11 @@ import { z } from "zod";
 const tools = {
   generateImage: tool({
     description: "Generate an image from a prompt",
-    // @ts-expect-error - zod object
     inputSchema: z.object({
       prompt: z.string().describe("The prompt to generate an image for"),
     }),
-    // @ts-expect-error - zod object
-    execute: async ({ prompt }) => {
-      const { image } = await generateImage({
-        model: openai.imageModel("dall-e-3"),
-        prompt,
-        size: "1024x1024",
-        providerOptions: {
-          openai: {
-            style: "vivid",
-            quality: "hd",
-          },
-        },
-      });
-
-      return image.base64;
-    },
-    toModelOutput: (image: string) => {
+    execute: async ({ prompt }) => generateDemoImage(prompt),
+    toModelOutput: () => {
       return {
         type: "content",
         value: [{ type: "text", text: "generated image in base64" }],
@@ -96,11 +81,8 @@ export async function POST(req: NextRequest) {
       });
     });
 
-    return result.toUIMessageStreamResponse();
+    return result.toUIMessageStreamResponse({ onError: getAIErrorMessage });
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to generate chat response", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to generate chat response");
   }
 }

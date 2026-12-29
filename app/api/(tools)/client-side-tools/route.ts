@@ -1,3 +1,5 @@
+import { aiErrorResponse, getAIErrorMessage } from "@/lib/ai-errors";
+import { generateDemoImage } from "@/lib/ai-images";
 import {
   UIMessage,
   UIDataTypes,
@@ -6,7 +8,6 @@ import {
   convertToModelMessages,
   stepCountIs,
   InferUITools,
-  experimental_generateImage as generateImage,
 } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { z } from "zod";
@@ -22,7 +23,7 @@ const uploadImage = async (image: string) => {
 
   const response = await imagekit.upload({
     file: image, // File content to upload
-    fileName: "generated_image.jpg", // Desired file name
+    fileName: "generated_image.png", // Desired file name
   });
 
   return response.url;
@@ -35,16 +36,9 @@ const tools = {
       prompt: z.string().describe("The prompt to generate an image for"),
     }),
     execute: async ({ prompt }) => {
-      const { image } = await generateImage({
-        model: openai.imageModel("dall-e-3"),
-        prompt,
-        size: "1024x1024",
-        providerOptions: {
-          openai: { style: "vivid", quality: "hd" },
-        },
-      });
+      const imageBase64 = await generateDemoImage(prompt);
 
-      const imageUrl = await uploadImage(image.base64);
+      const imageUrl = await uploadImage(imageBase64);
 
       return imageUrl;
     },
@@ -92,9 +86,8 @@ export async function POST(req: Request) {
       stopWhen: stepCountIs(3),
     });
 
-    return result.toUIMessageStreamResponse();
+    return result.toUIMessageStreamResponse({ onError: getAIErrorMessage });
   } catch (error) {
-    console.error("Error streaming chat completion:", error);
-    return new Response("Failed to stream chat completion", { status: 500 });
+    return aiErrorResponse(error, "Failed to stream chat completion");
   }
 }

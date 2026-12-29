@@ -1,3 +1,4 @@
+import { aiErrorResponse } from "@/lib/ai-errors";
 import { aj } from "@/arcject/config";
 import { NextRequest, NextResponse } from "next/server";
 import { openai } from "@ai-sdk/openai";
@@ -42,9 +43,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(transcription);
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to transcribe audio", details: error },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Failed to transcribe audio");
   }
 }

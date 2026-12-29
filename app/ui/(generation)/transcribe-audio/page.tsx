@@ -66,7 +66,8 @@ function TranscribeAudioPage() {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to transcribe audio");
+        const failure = await response.json().catch(() => null);
+        throw new Error(failure?.message || failure?.error || "Failed to transcribe audio");
       }
 
       const data = await response.json();
